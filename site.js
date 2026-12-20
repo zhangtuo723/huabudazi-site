@@ -19,7 +19,7 @@ function message(str) {
 }
 for (const btn of all('[data-copy]'))
   btn.addEventListener('click', async () => {
-    const str = btn.dataset.copy || btn.querySelector('span').textContent
+    const str = btn.dataset.copy || btn.querySelector('span').textContent.trim().replace(/\s+/g, ' ')
     try {
       await navigator.clipboard.writeText(str)
     } catch {
