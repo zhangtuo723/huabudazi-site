@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>画布搭子 HuabuDazi · AI 设计画布与 React 可视化编辑 CLI</title>
+    <meta
+      name="description"
+      content="画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta property="og:url" content="https://zhangtuo723.github.io/huabudazi-site/" />
+    <meta property="og:site_name" content="画布搭子 HuabuDazi" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="画布搭子和山行周末徒步 App 的三张设计稿" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" hreflang="zh-CN" href="https://zhangtuo723.github.io/huabudazi-site/" />
+    <link rel="alternate" hreflang="en" href="https://zhangtuo723.github.io/huabudazi-site/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://zhangtuo723.github.io/huabudazi-site/" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://zhangtuo723.github.io/huabudazi-site/#site",
+            "name": "画布搭子",
+            "alternateName": "HuabuDazi",
+            "url": "https://zhangtuo723.github.io/huabudazi-site/",
+            "inLanguage": ["zh-CN", "en"]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zhangtuo723.github.io/huabudazi-site/#page",
+            "url": "https://zhangtuo723.github.io/huabudazi-site/",
+            "name": "画布搭子 HuabuDazi · AI 设计画布与 React 可视化编辑 CLI",
+            "inLanguage": "zh-CN",
+            "description": "画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。",
+            "isPartOf": {
+              "@id": "https://zhangtuo723.github.io/huabudazi-site/#site"
+            },
+            "mainEntity": {
+              "@id": "https://zhangtuo723.github.io/huabudazi-site/#app"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://zhangtuo723.github.io/huabudazi-site/#app",
+            "name": "画布搭子",
+            "alternateName": "HuabuDazi",
+            "url": "https://zhangtuo723.github.io/huabudazi-site/",
+            "applicationCategory": "DesignApplication",
+            "applicationSubCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "softwareVersion": "0.3.2",
+            "softwareRequirements": "Node.js 22.13+, npm",
+            "description": "画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。",
+            "installUrl": "https://www.npmjs.com/package/huabudazi",
+            "sameAs": "https://www.npmjs.com/package/huabudazi",
+            "screenshot": "https://zhangtuo723.github.io/huabudazi-site/docs/board.png",
+            "image": "https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg",
+            "featureList": [
+              "本地无限画布",
+              "用 CLI 生成和修改 React / TSX 页面",
+              "项目设计变量与主题",
+              "点选改稿与源码定位",
+              "导出源码和离线预览"
+            ],
+            "subjectOf": [
+              {
+                "@id": "https://zhangtuo723.github.io/huabudazi-site/demo/#video"
+              },
+              {
+                "@type": "TechArticle",
+                "url": "https://zhangtuo723.github.io/huabudazi-site/guide/",
+                "inLanguage": "zh-CN"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="画布搭子 · 和你的 AI 一起设计" />
+    <meta
+      property="og:description"
+      content="从需求到 React 页面，和任意能执行本地命令的 Agent 共用一张无限画布。"
+    />
+    <meta property="og:image" content="https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg" />
+    <link rel="canonical" href="https://zhangtuo723.github.io/huabudazi-site/" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+    <noscript
+      ><style>
+        .movie-play,
+        .hero-actions .play-demo,
+        .demo-tools,
+        .page-move,
+        #palette,
+        #reset,
+        .icon-play,
+        .hamburger,
+        .chapters {
+          display: none;
+        }
+        .stage {
+          transform: translate(-50%, -50%);
+        }
+        .header nav {
+          display: flex;
+          flex-wrap: wrap;
+          position: static;
+        }
+        .nav {
+          height: auto;
+          min-height: 72px;
+          flex-wrap: wrap;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至正文</a>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="#top" aria-label="画布搭子首页"
+          ><img src="mark.svg" width="34" height="34" alt="" />画布搭子</a
+        >
+        <nav id="navlinks">
+          <a href="#canvas">交互画布</a><a href="#film">使用演示</a><a href="#start">快速上手</a
+          ><a href="guide/">Agent 教程</a><a href="#faq">常见问题</a
+          ><a href="en/" lang="en" hreflang="en">English</a>
+        </nav>
+        <div class="nav-actions">
+          <a
+            class="npm-link"
+            href="https://www.npmjs.com/package/huabudazi"
+            target="_blank"
+            rel="noopener"
+            aria-label="在新窗口打开 npm 包"
+            >npm <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg></a
+          ><a class="pill dark" href="#start"
+            >开始使用 <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowRight" /></svg
+          ></a>
+          <button class="hamburger" aria-label="导航菜单" aria-expanded="false" aria-controls="navlinks">
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#Menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="backdrop"></div>
+        <div class="heading wrap">
+          <a
+            class="release"
+            href="https://www.npmjs.com/package/huabudazi/v/0.3.2"
+            target="_blank"
+            rel="noopener"
+            ><span>v0.3.2</span>画布搭子已上线 npm
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronRight" /></svg
+          ></a>
+          <h1>
+            <span class="sr-only">画布搭子 HuabuDazi · </span>和 AI 一起，<br class="mobile" />在画布上<span
+              class="picked"
+              >设计<i></i><i></i><i></i><i></i
+              ><span class="pointer" aria-hidden="true"
+                ><svg viewBox="0 0 40 44">
+                  <path
+                    d="M4 3 35 23 21 25 14 39Z"
+                    stroke="white"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  /></svg
+                ><b>搭子</b></span
+              ></span
+            >
+          </h1>
+          <p class="lead">
+            让 Agent 生成 React 页面，在本地无限画布上直接改稿。<br class="mobile" />每次保存，源码同步更新。
+          </p>
+          <div class="hero-actions">
+            <button class="pill purple play-demo">
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#Play" /></svg> 观看演示
+              <span>00:45</span>
+            </button>
+            <button class="command" data-copy="npx huabudazi@latest --empty --open" aria-label="复制启动命令">
+              <b>$</b><code>npx huabudazi@latest --empty --open</code
+              ><svg class="ic" aria-hidden="true"><use href="icons.svg#Copy" /></svg>
+            </button>
+          </div>
+          <div class="agents">
+            <span>适配所有能运行本地命令、读写文件的 Agent</span>
+            <div><b>Codex</b><em></em><b>Claude Code</b><em></em><b>WorkBuddy</b><em></em><b>更多</b></div>
+          </div>
+        </div>
+        <div id="canvas" class="canvas-wrap wrap">
+          <div class="demo">
+            <div class="demo-head">
+              <div class="demo-brand"><img src="mark.svg" width="24" height="24" alt="" />画布搭子</div>
+              <div class="project">山行 · 周末徒步</div>
+              <span class="local"
+                ><svg class="ic" aria-hidden="true"><use href="icons.svg#CloudCheck" /></svg>
+                <span>示例画布</span></span
+              >
+              <div class="grow"></div>
+              <button id="palette" type="button" aria-expanded="false" aria-controls="theme-panel">
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#Palette" /></svg> 切换主题
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronDown" /></svg>
+              </button>
+              <button id="reset" title="还原示例" aria-label="还原示例">
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#RotateCcw" /></svg>
+              </button>
+              <button class="icon-play play-demo" aria-label="观看视频演示">
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#Play" /></svg> <span>演示</span>
+              </button>
+            </div>
+            <div class="viewport">
+              <div class="stage">
+                <div class="wire w1"></div>
+                <div class="wire w2"></div>
+                <button class="screen" aria-pressed="true" data-page="0">
+                  <span
+                    ><svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg> 探索首页
+                    <small>344 × 700</small></span
+                  ><img
+                    src="media/home.png"
+                    alt="山行探索首页设计稿"
+                    width="344"
+                    height="700"
+                    draggable="false"
+                    fetchpriority="high"
+                  />
+                </button>
+                <button class="screen" aria-pressed="false" data-page="1">
+                  <span
+                    ><svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg> 路线详情
+                    <small>344 × 700</small></span
+                  ><img
+                    src="media/route.png"
+                    alt="松石湖环线地图与沿途看点"
+                    width="344"
+                    height="700"
+                    draggable="false"
+                    fetchpriority="high"
+                  />
+                </button>
+                <button class="screen" aria-pressed="false" data-page="2">
+                  <span
+                    ><svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg> 出行清单
+                    <small>344 × 700</small></span
+                  ><img
+                    src="media/kit.png"
+                    alt="徒步装备清单页面"
+                    width="344"
+                    height="700"
+                    draggable="false"
+                    fetchpriority="high"
+                  />
+                </button>
+              </div>
+              <div class="layers">
+                <div>
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Layers" /></svg> 页面
+                  <small>3</small>
+                </div>
+                <button data-page="0" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg>
+                  探索首页</button
+                ><button data-page="1" aria-pressed="false">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg>
+                  路线详情</button
+                ><button data-page="2" aria-pressed="false">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Smartphone" /></svg> 出行清单
+                </button>
+              </div>
+              <div id="theme-panel" hidden>
+                <b>项目主题</b
+                ><button data-theme="grove" aria-pressed="true">
+                  <span></span>山林原色
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Check" /></svg>
+                </button>
+                <button data-theme="berry" aria-pressed="false">
+                  <span></span>莓果奶霜
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Check" /></svg>
+                </button>
+              </div>
+              <div class="demo-tools">
+                <button id="select" aria-label="选择" title="选择" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#MousePointer2" /></svg></button
+                ><button id="pan" title="平移" aria-label="平移" aria-pressed="false">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Hand" /></svg></button
+                ><i></i
+                ><button id="out" aria-label="缩小">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Minus" /></svg></button
+                ><button id="fit" title="适应画布" aria-label="适应画布">100%</button
+                ><button id="in" aria-label="放大">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+                </button>
+              </div>
+              <div class="page-move">
+                <button id="previous" aria-label="上一页">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronLeft" /></svg></button
+                ><span>1 / 3</span
+                ><button id="next" aria-label="下一页">
+                  <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronRight" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="hint">
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#Hand" /></svg>
+            拖动画布，试试切换主题。示例中的操作不会修改本地文件。
+          </p>
+        </div>
+      </section>
+      <section id="film" class="film section wrap">
+        <div class="section-title">
+          <div>
+            <span class="kicker">PRODUCT FILM</span>
+            <h2>从一句需求，到交付源码</h2>
+          </div>
+          <a href="media/huabudazi.mp4" download="HuabuDazi.mp4"
+            ><svg class="ic" aria-hidden="true"><use href="icons.svg#Download" /></svg> 下载演示视频</a
+          >
+        </div>
+        <div class="player">
+          <video
+            id="movie"
+            controls
+            playsinline
+            preload="none"
+            poster="media/cover.jpg"
+            aria-label="画布搭子 45 秒使用演示"
+          >
+            <source src="media/huabudazi.mp4" type="video/mp4" />
+            <track kind="captions" srclang="zh" label="简体中文" src="media/zh.vtt" />
+            <track kind="captions" srclang="en" label="English" src="media/en.vtt" />
+          </video>
+          <button class="movie-play" aria-label="播放画布搭子使用演示">
+            <svg class="ic" aria-hidden="true"><use href="icons.svg#Play" /></svg>
+          </button>
+        </div>
+        <div class="chapters" aria-label="视频章节">
+          <button data-time="0"><small>00:00</small><strong>选择你的 Agent</strong></button>
+          <button data-time="9"><small>00:09</small><strong>生成多页设计稿</strong></button>
+          <button data-time="18"><small>00:18</small><strong>点选改稿与源码定位</strong></button>
+          <button data-time="29"><small>00:29</small><strong>切换设计主题</strong></button>
+          <button data-time="37"><small>00:37</small><strong>导出项目</strong></button>
+        </div>
+        <a class="docs more-film" href="demo/">看完整演示与分章文字稿 <span aria-hidden="true">↗</span></a>
+      </section>
+      <section id="start" class="quick">
+        <div class="wrap section">
+          <div class="setup">
+            <div>
+              <span class="kicker">QUICK START</span>
+              <h2>用你熟悉的 Agent<br />开始设计</h2>
+              <p>
+                Codex、Claude Code、WorkBuddy，或任何能在本地执行命令、读写项目文件的 Agent，都可以使用同一套
+                CLI。无需配置 MCP。
+              </p>
+              <a class="docs" href="guide/"
+                >查看完整 Agent 教程
+                <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg
+              ></a>
+            </div>
+            <div class="guide">
+              <article>
+                <span>1</span>
+                <h3>启动本地画布</h3>
+                <p>
+                  安装
+                  <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 22.13+</a
+                  >，在新建的空目录运行命令并保留终端窗口。若已从首屏启动空白画布，可跳到第 2 步。
+                </p>
+                <button class="snippet" data-copy="npx huabudazi@latest --empty --open">
+                  <code>npx huabudazi@latest --empty --open</code
+                  ><svg class="ic" aria-hidden="true"><use href="icons.svg#Copy" /></svg>
+                </button>
+              </article>
+              <article>
+                <span>2</span>
+                <h3>把需求交给 Agent</h3>
+                <p>示例使用默认端口 4781。若启动时指定了其他端口，请替换后再发给 Agent。</p>
+                <button class="snippet prompt" data-copy>
+                  <span
+                    >请用 npx huabudazi@latest 设计周末徒步 App。先看 --help 和 project list --port 4781，确认
+                    default 是刚创建的空画布，否则先停下。项目命令带 --project default --port 4781。用 system
+                    get 读取设计变量，先预览再应用 grove 主题。用 work start 和 work finish
+                    逐页生成首页、路线详情和出行清单，每页 344 × 700。用 check 验证，若有 Chrome 或
+                    Edge，再运行 check --render。</span
+                  ><svg class="ic" aria-hidden="true"><use href="icons.svg#Copy" /></svg>
+                </button>
+              </article>
+              <article>
+                <span>3</span>
+                <h3>在画布上完成最后的调整</h3>
+                <p>
+                  双击页面，选择文字或按钮，修改属性后点「保存修改」。用「交互预览」检查跳转，最后导出包含
+                  React 源码和离线预览的 ZIP。
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="section wrap questions">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2>常见问题</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>
+              画布搭子是做什么的？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              画布搭子（HuabuDazi）是一款本地无限设计画布和命令行工具。Agent 生成 React
+              页面，设计师直接在画布上修改文案、尺寸和颜色。保存后，修改会同步到项目源码。
+            </p>
+          </details>
+          <details open>
+            <summary>
+              哪些 Agent 可以使用画布搭子？
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              只要 Agent 能在你的电脑上运行 CLI、读写 TSX 文件，就能使用。包括 Codex、Claude Code 和 WorkBuddy
+              等。纯聊天模式或远程沙箱需要先获得本地项目和终端访问权限。
+            </p>
+          </details>
+          <details>
+            <summary>
+              必须安装 Skill 吗？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              不需要。任何符合条件的 Agent 都能直接操作 CLI。Codex 用户还可以选用
+              <code>$huabudazi</code>。它独立维护在私有的 myskill 仓库，有访问权限的用户可在全局安装 CLI
+              后运行 <code>huabudazi skill install</code>。
+            </p>
+          </details>
+          <details>
+            <summary>
+              设计稿保存在什么地方？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              画布服务运行在本机，页面是项目目录里的 React / TSX 文件。项目拥有独立目录和访问链接。你选用的
+              Agent 如何处理代码，取决于它的设置和权限。
+            </p>
+          </details>
+          <details>
+            <summary>
+              导出后可以继续开发吗？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              可以。项目 ZIP 包含可编辑源码、样式、引用素材和离线预览。解压后打开 index.html 查看效果，或用
+              CLI 重新打开 project 目录继续设计。
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="mark.svg" alt="" width="28" height="28" />画布搭子</a
+        ><span>HuabuDazi</span>
+        <div class="grow"></div>
+        <a href="en/" lang="en" hreflang="en">English</a><a href="credits.txt">第三方许可</a
+        ><a href="https://www.npmjs.com/package/huabudazi"
+          >npm <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg
+        ></a>
+      </div>
+    </footer>
+    <div class="toast" role="status"></div>
+  </body>
+</html>

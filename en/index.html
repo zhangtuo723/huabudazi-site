@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>HuabuDazi | A local React design canvas for any AI agent</title>
+    <meta
+      name="description"
+      content="Design React screens with Codex, Claude Code, WorkBuddy or any local CLI agent. Edit visually, save to TSX and export source code. Includes a ready-to-use prompt."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://zhangtuo723.github.io/huabudazi-site/en/" />
+    <link rel="alternate" hreflang="en" href="https://zhangtuo723.github.io/huabudazi-site/en/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://zhangtuo723.github.io/huabudazi-site/" />
+    <link rel="alternate" hreflang="x-default" href="https://zhangtuo723.github.io/huabudazi-site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HuabuDazi" />
+    <meta property="og:title" content="HuabuDazi | A local React design canvas for any AI agent" />
+    <meta
+      property="og:description"
+      content="Build screens with your coding agent, refine them visually and export React source. Start with one command and a sample prompt."
+    />
+    <meta property="og:url" content="https://zhangtuo723.github.io/huabudazi-site/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg" />
+    <meta property="og:image:alt" content="HuabuDazi product demo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="../mark.svg" />
+    <link rel="preload" href="../media/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="en.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://zhangtuo723.github.io/huabudazi-site/en/#webpage",
+        "url": "https://zhangtuo723.github.io/huabudazi-site/en/",
+        "inLanguage": "en",
+        "name": "HuabuDazi | A local React design canvas for any AI agent",
+        "description": "Design React screens with Codex, Claude Code, WorkBuddy or any local CLI agent. Edit visually, save to TSX and export source code. Includes a ready-to-use prompt.",
+        "image": "https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "HuabuDazi",
+          "url": "https://zhangtuo723.github.io/huabudazi-site/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "HuabuDazi",
+          "alternateName": "画布搭子",
+          "applicationCategory": "DeveloperApplication",
+          "softwareRequirements": "Node.js 22.13 or newer and npm",
+          "downloadUrl": "https://www.npmjs.com/package/huabudazi",
+          "featureList": [
+            "Local infinite canvas",
+            "React and TSX editing",
+            "Shared design tokens",
+            "Project ZIP export"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="#top"><img src="../mark.svg" alt="" width="34" height="34" />HuabuDazi</a>
+        <nav aria-label="Sections">
+          <a href="#example">Example</a>
+          <a href="#demo">Demo</a>
+          <a href="#start">Quick start</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <a class="pill dark" href="#start"
+            >Get started <svg class="ic" aria-hidden="true"><use href="../icons.svg#ArrowRight" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="backdrop"></div>
+        <div class="wrap intro">
+          <a class="release" href="https://www.npmjs.com/package/huabudazi"
+            ><span>npm</span> huabudazi
+            <svg class="ic" aria-hidden="true"><use href="../icons.svg#ArrowUpRight" /></svg
+          ></a>
+          <h1 id="headline">
+            Design React apps <br />with <span class="picked">any AI agent<i></i><i></i><i></i><i></i></span>
+          </h1>
+          <p class="lead">
+            HuabuDazi is a local infinite canvas for you and your coding agent. Ask for a set of screens, edit
+            them visually and save changes back to React source.
+          </p>
+          <div class="hero-actions">
+            <a class="pill purple play-demo" href="#demo"
+              ><svg class="ic" aria-hidden="true"><use href="../icons.svg#Play" /></svg> Watch demo
+              <span>00:45</span></a
+            >
+            <a class="command" href="#start"
+              ><svg class="ic" aria-hidden="true"><use href="../icons.svg#Terminal" /></svg> Get the CLI and
+              prompt</a
+            >
+          </div>
+          <p class="compatible">
+            Use <strong>Codex</strong>, <strong>Claude Code</strong>, <strong>WorkBuddy</strong> or any agent
+            that can run a local CLI and read and write project files.
+          </p>
+        </div>
+
+        <div class="wrap example-wrap" id="example">
+          <div class="example-board">
+            <div class="example-bar">
+              <h2>
+                <svg class="ic" aria-hidden="true"><use href="../icons.svg#Layers" /></svg> Weekend hike
+                <small>3 screens</small>
+              </h2>
+              <fieldset>
+                <legend>Preview a theme</legend>
+                <label><input type="radio" name="theme" value="grove" checked />Grove</label>
+                <label><input type="radio" name="theme" value="berry" />Berry</label>
+              </fieldset>
+            </div>
+            <div class="screens" role="region" aria-label="Hiking app previews in Chinese" tabindex="0">
+              <figure>
+                <figcaption>
+                  <svg class="ic" aria-hidden="true"><use href="../icons.svg#Smartphone" /></svg> Explore
+                </figcaption>
+                <img
+                  class="grove"
+                  src="../media/home.png"
+                  width="344"
+                  height="700"
+                  alt="A hiking home screen with a featured lake trail in the Grove theme"
+                />
+                <img
+                  class="berry"
+                  src="../media/home-berry.png"
+                  width="344"
+                  height="700"
+                  alt="The same hiking home screen in the Berry theme"
+                />
+              </figure>
+              <figure>
+                <figcaption>
+                  <svg class="ic" aria-hidden="true"><use href="../icons.svg#Smartphone" /></svg> Trail
+                  details
+                </figcaption>
+                <img
+                  class="grove"
+                  src="../media/route.png"
+                  width="344"
+                  height="700"
+                  alt="Route map, distance and elevation in the Grove theme"
+                />
+                <img
+                  class="berry"
+                  src="../media/route-berry.png"
+                  width="344"
+                  height="700"
+                  alt="Route map, distance and elevation in the Berry theme"
+                />
+              </figure>
+              <figure>
+                <figcaption>
+                  <svg class="ic" aria-hidden="true"><use href="../icons.svg#Smartphone" /></svg> Packing list
+                </figcaption>
+                <img
+                  class="grove"
+                  src="../media/kit.png"
+                  width="344"
+                  height="700"
+                  alt="A packing checklist with a backpack illustration in the Grove theme"
+                />
+                <img
+                  class="berry"
+                  src="../media/kit-berry.png"
+                  width="344"
+                  height="700"
+                  alt="The same packing checklist in the Berry theme"
+                />
+              </figure>
+            </div>
+          </div>
+          <p class="caption">
+            <span>Swipe to compare screens. </span>Switch themes to see how shared design tokens change all
+            three pages.
+          </p>
+        </div>
+      </section>
+
+      <section id="demo" class="section wrap film" aria-labelledby="demo-heading">
+        <div class="section-title">
+          <div>
+            <span class="kicker">PRODUCT DEMO</span>
+            <h2 id="demo-heading">From a prompt to React source</h2>
+          </div>
+          <a href="../demo/" hreflang="zh-CN"
+            ><svg class="ic" aria-hidden="true"><use href="../icons.svg#FileText" /></svg> Read the transcript
+            (Chinese)</a
+          >
+        </div>
+        <div class="player">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="../media/cover.jpg"
+            aria-label="45-second HuabuDazi walkthrough in Chinese"
+          >
+            <source src="../media/huabudazi.mp4" type="video/mp4" />
+            <track kind="captions" srclang="zh" label="简体中文" src="../media/zh.vtt" />
+            <track kind="captions" srclang="en" label="English" src="../media/en.vtt" default />
+            <a href="../media/huabudazi.mp4">Download the video</a>
+          </video>
+        </div>
+        <div class="workflow">
+          <article>
+            <h3>Build related screens</h3>
+            <p>
+              Place references, notes and React components next to your pages. The CLI shows which screen your
+              agent is working on.
+            </p>
+          </article>
+          <article>
+            <h3>Edit the source visually</h3>
+            <p>
+              Click a heading to change its text or spacing. Open the matching TSX line to review how a
+              supported style edit becomes a Tailwind CSS class.
+            </p>
+          </article>
+          <article>
+            <h3>Share one design system</h3>
+            <p>
+              Use project variables for colors, spacing and corner radii. Change a token once and every screen
+              that references it updates.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="start" class="quick" aria-labelledby="start-heading">
+        <div class="wrap section setup">
+          <div>
+            <span class="kicker">QUICK START</span>
+            <h2 id="start-heading">Build the hiking app</h2>
+            <p>
+              You’ll need Node.js 22.13 or newer, npm and an agent with access to your terminal and project
+              folder. No MCP server or agent-specific skill is required.
+            </p>
+            <a class="docs" href="https://www.npmjs.com/package/huabudazi"
+              >CLI reference on npm
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#ArrowUpRight" /></svg
+            ></a>
+          </div>
+          <div class="guide">
+            <article>
+              <span>1</span>
+              <h3>Start a blank canvas</h3>
+              <p>
+                Run this in a new, empty folder. Keep the terminal open. The CLI creates
+                <code>./canvas</code> and opens your project in the browser.
+              </p>
+              <div class="snippet">
+                <code id="command">npx huabudazi@latest <span>--empty --open</span></code>
+                <button type="button" data-copy="command" aria-label="Copy startup command" hidden>
+                  <svg class="ic" aria-hidden="true"><use href="../icons.svg#Copy" /></svg>
+                </button>
+              </div>
+            </article>
+            <article>
+              <span>2</span>
+              <h3>Give your agent this prompt</h3>
+              <p>
+                Open the same folder in your agent. This example targets the default project on port 4781. If
+                your terminal shows a different port, update the prompt first.
+              </p>
+              <div class="snippet">
+                <span id="prompt"
+                  >Use npx huabudazi@latest to design a weekend hiking app. Read --help and run project list
+                  <span>--port 4781</span>. Confirm that default points to ./canvas and use
+                  <span>--project default</span> <span>--port 4781</span> for all project commands. Run list
+                  and stop if the folder differs or already contains pages.<br /><br />Read system get,
+                  preview the grove template and apply it with the current revision. Build three linked 344 ×
+                  700 React pages in English for exploring trails, viewing a route and packing gear. Use
+                  shared design tokens. For each page, run work start, write a separate TSX draft outside
+                  ./canvas and submit it with work finish using the returned token and --file. Run
+                  <span>check --render</span> and report any issues.</span
+                >
+                <button type="button" data-copy="prompt" aria-label="Copy agent prompt" hidden>
+                  <svg class="ic" aria-hidden="true"><use href="../icons.svg#Copy" /></svg>
+                </button>
+              </div>
+            </article>
+            <article>
+              <span>3</span>
+              <h3>Review and export</h3>
+              <p>
+                Double-click a page, select a label and save a text change. Use interactive preview to test
+                navigation, then export the project ZIP. Open <code>index.html</code> for an offline preview
+                or continue editing the source in <code>project/</code>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section wrap questions" aria-labelledby="faq-heading">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2 id="faq-heading">Common questions</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>
+              Which AI agents work with HuabuDazi?
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              Codex, Claude Code, WorkBuddy and other agents can use the same CLI if they can execute local
+              commands, reach the local canvas service and read and write the project files. A chat-only
+              session or remote sandbox needs that access first. You supply the agent.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Where does my code live?
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              The canvas service runs on your machine. Pages live in the project’s <code>pages/</code> folder
+              as React TSX files. Each project has its own directory and URL. Your agent’s settings and
+              permissions determine how it handles those files.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I edit every CSS rule visually?
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              The editor supports common text and style changes. Inherited styles, computed values and
+              dynamically assembled classes can require a code edit. For Tailwind CSS, use complete class
+              names in your TSX so the compiler can find them.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What does the render check cover?
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              <code>check --render</code> uses a local Chrome, Edge or Chromium browser to inspect the initial
+              view for script errors, broken images and overflow. Test clicks, scrolling and lazy-loaded
+              content separately.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I use the export in my React app?
+              <svg class="ic" aria-hidden="true"><use href="../icons.svg#Plus" /></svg>
+            </summary>
+            <p>
+              Yes. The project ZIP includes editable source, styles, referenced assets and an offline preview.
+              Copy the components and styles you need into your app, then connect its routing, data and
+              dependencies.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="../mark.svg" alt="" width="28" height="28" />HuabuDazi</a>
+        <div class="grow"></div>
+        <a href="../" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a href="../credits.txt">Licenses</a>
+        <a href="https://www.npmjs.com/package/huabudazi"
+          >npm <svg class="ic" aria-hidden="true"><use href="../icons.svg#ArrowUpRight" /></svg
+        ></a>
+      </div>
+    </footer>
+    <div class="toast" role="status"></div>
+    <script>
+      const toast = document.querySelector('.toast')
+      let timer
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        button.hidden = false
+        button.addEventListener('click', async () => {
+          const source = document.getElementById(button.dataset.copy)
+          try {
+            await navigator.clipboard.writeText(source.innerText)
+            toast.textContent = source.id === 'command' ? 'Command copied' : 'Prompt copied'
+          } catch {
+            const selection = window.getSelection()
+            selection.selectAllChildren(source)
+            toast.textContent = 'Text selected. Use your device’s Copy command.'
+          }
+          toast.classList.add('show')
+          clearTimeout(timer)
+          timer = setTimeout(() => toast.classList.remove('show'), 2600)
+        })
+      }
+    </script>
+  </body>
+</html>

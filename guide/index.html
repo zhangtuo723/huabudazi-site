@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿 | 画布搭子教程</title>
+    <meta
+      name="description"
+      content="从空白画布做一款徒步 App。复制可用的 Agent 需求与 CLI 命令，创建 3 个 React 页面、绑定设计变量、预览跳转并导出可编辑的 TSX 源码。"
+    />
+    <link rel="canonical" href="https://zhangtuo723.github.io/huabudazi-site/guide/" />
+    <link rel="icon" type="image/svg+xml" href="../mark.svg" />
+    <link rel="stylesheet" href="guide.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="画布搭子" />
+    <meta property="og:url" content="https://zhangtuo723.github.io/huabudazi-site/guide/" />
+    <meta property="og:title" content="用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿" />
+    <meta
+      property="og:description"
+      content="从一句徒步 App 需求开始，跟着可复制的示例完成页面生成、手动改稿和源码交付。"
+    />
+    <meta property="og:image" content="https://zhangtuo723.github.io/huabudazi-site/docs/board.png" />
+    <meta property="og:image:alt" content="山行示例的设计资料、徒步首页、路线详情与共享组件" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="用 Agent 在本地生成 React 设计稿 | 画布搭子" />
+    <meta
+      name="twitter:description"
+      content="从空白画布到可交付的 React 页面，附 CLI 命令和可复制的设计需求。"
+    />
+    <meta name="twitter:image" content="https://zhangtuo723.github.io/huabudazi-site/docs/board.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "datePublished": "2026-12-20",
+        "url": "https://zhangtuo723.github.io/huabudazi-site/guide/",
+        "headline": "用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿",
+        "description": "以周末徒步 App 为例，用画布搭子 CLI 生成多页 React 设计稿、应用主题、手动编辑并导出源码。",
+        "inLanguage": "zh-CN",
+        "mainEntityOfPage": "https://zhangtuo723.github.io/huabudazi-site/guide/",
+        "image": "https://zhangtuo723.github.io/huabudazi-site/docs/board.png",
+        "author": {
+          "@type": "Organization",
+          "name": "画布搭子",
+          "url": "https://zhangtuo723.github.io/huabudazi-site/"
+        },
+        "dependencies": "Node.js 22.13+、npm、可运行本地命令并读写项目文件的 Agent",
+        "proficiencyLevel": "Beginner"
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a href="#start" class="skip">跳至教程步骤</a>
+    <header>
+      <nav class="wrap" aria-label="主导航">
+        <a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="" />画布搭子</a>
+        <a class="home" href="../">首页</a>
+        <a href="https://www.npmjs.com/package/huabudazi" target="_blank" rel="noopener"
+          >npm <svg aria-hidden="true"><use href="../icons.svg#ArrowUpRight" /></svg
+        ></a>
+        <a class="watch" href="../demo/"
+          ><svg aria-hidden="true"><use href="../icons.svg#Play" /></svg>看演示</a
+        >
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="intro wrap">
+          <div class="heading">
+            <div class="kicker">
+              <svg aria-hidden="true"><use href="../icons.svg#PanelsTopLeft" /></svg> 画布搭子
+              <span>/</span> 入门教程
+            </div>
+            <h1><span>用 Codex、Claude Code 或 WorkBuddy</span> 在本地生成 <em>React 设计稿</em></h1>
+            <p>
+              用一款周末徒步 App 练习。你来决定布局和风格，让 Agent
+              写出能点击的三个页面，最后亲手改一句标题，把源码交给开发同事。
+            </p>
+            <div class="actions">
+              <a class="primary" href="#start"
+                >开始第一步 <svg aria-hidden="true"><use href="../icons.svg#ArrowRight" /></svg></a
+              ><a href="#brief">查看示例需求</a>
+            </div>
+          </div>
+          <figure class="preview" aria-label="目标效果示例">
+            <img
+              src="../media/home.png"
+              width="344"
+              height="700"
+              alt="探索首页，展示湖泊插画、里程和查看路线按钮"
+            />
+            <svg aria-hidden="true"><use href="../icons.svg#ArrowRight" /></svg>
+            <img
+              src="../media/route.png"
+              width="344"
+              height="700"
+              alt="路线详情页，展示环湖路线图和沿途看点"
+            />
+          </figure>
+        </div>
+        <div class="layout wrap">
+          <nav class="toc" aria-label="教程目录">
+            <strong>本页目录</strong>
+            <a href="#start" aria-current="location"><small>01</small>启动画布</a>
+            <a href="#brief"><small>02</small>交给 Agent</a>
+            <a href="#theme"><small>03</small>核对设计主题</a>
+            <a href="#edit"><small>04</small>点选改稿</a>
+            <a href="#deliver"><small>05</small>检查与交付</a>
+            <a href="#faq"><small>?</small>常见问题</a>
+          </nav>
+          <div class="body">
+            <section id="start">
+              <h2><span>01</span>启动一张空白画布</h2>
+              <p>
+                准备好
+                <a href="https://nodejs.org/" rel="noopener" target="_blank">Node.js 22.13 或更高版本</a>和
+                npm。打开一个工作目录，让 Agent 也能访问它。选用尚未占用的文件夹名，下面以
+                <code>my-design</code> 为例。
+              </p>
+              <div class="block">
+                <div>终端 A · 启动服务</div>
+                <pre><code>npx huabudazi@latest start ./my-design --empty --open</code></pre>
+              </div>
+              <p>
+                保留这个终端窗口。浏览器会打开 <code>http://127.0.0.1:4781/p/default/</code>，末尾的
+                <code>default</code> 是项目 ID。已有画布在运行时，跳过启动，直接在另一个终端核对项目。
+              </p>
+              <div class="block">
+                <div>终端 B · 核对项目</div>
+                <pre><code>npx huabudazi@latest project list --port 4781</code></pre>
+              </div>
+              <p>
+                在返回结果中核对 <code>id</code>、<code>dir</code> 和
+                <code>url</code>。只有当目录指向你准备的空项目时，才继续用下一步的示例。切换浏览器标签不会改变
+                CLI 的操作目标。
+              </p>
+            </section>
+            <section id="brief">
+              <h2><span>02</span>把三页设计需求交给 Agent</h2>
+              <p>
+                在 Codex、Claude Code、WorkBuddy 或其他能在本机运行命令并读写项目文件的 Agent
+                中打开工作目录。允许它访问本地画布服务，粘贴下方需求。若端口或项目不同，请先替换对应值。
+              </p>
+              <div class="block brief">
+                <div>
+                  <svg aria-hidden="true"><use href="../icons.svg#Sparkles" /></svg> 发给 Agent 的需求
+                </div>
+                <pre>
+请用 npx huabudazi@latest 设计一个周末徒步 App。先看 --help，执行 project list --port 4781，确认 default 指向我的空项目 my-design。若已有页面或目录不符，先停止并告诉我。后续项目内命令都带 --project default --port 4781。
+
+先用 system get 读取变量，再用 template preview grove 查看山野青苔模板。用返回的 revision 执行 template apply grove --revision N。做三张 344 × 700 的 React / TSX 页面，使用本地素材和项目变量。
+
+1. 探索首页 home。突出一条环湖路线，展示里程、用时、爬升和「查看路线」按钮。
+2. 路线详情 route。画出简易路线，列出三个沿途看点，提供「查看清单」和返回入口。
+3. 出行清单 kit。可勾选水、雨衣和急救包，实时显示已备齐的件数。
+
+每个文件默认导出 React 组件，从 props 接收 navigate，点击时用 navigate('route') 这样的调用跳转。每页动笔前用 work start 开始任务，把完整 TSX 写到项目外的独立草稿文件，再用 work finish 携带本次 --token 和 --file 提交。每完成一页就让我看到预览。
+
+完成后执行 check --board 并查看结果。本机有兼容浏览器时再用 check --render 检查首屏。告诉我项目链接、源码目录和还需要手动检查的交互。</pre>
+              </div>
+              <p>
+                画布会在新页的位置显示「正在生成」。已有页面改稿时会保留预览，标记「正在更新」。点击顶部的任务状态可以定位对应页面。项目里的
+                <code>pages/home.tsx</code> 是首页的实际代码。
+              </p>
+              <details>
+                <summary>展开查看单页提交命令</summary>
+                <p>
+                  这是上面需求中 Agent 要完成的操作。若 Agent
+                  已在生成同一页，请勿重复执行。下面仅在还没有首页的空项目中试用。
+                </p>
+                <div class="block">
+                  <div>开始首页任务</div>
+                  <pre><code>npx huabudazi@latest work start home --name "探索首页" --width 344 --height 700 --project default --port 4781</code></pre>
+                </div>
+                <p>
+                  在当前工作目录准备好 <code>home.tsx</code>，默认导出一个 React 组件。将下面的
+                  <code>TOKEN</code> 替换为本次返回的 <code>token</code>，凭据只在本机使用。
+                </p>
+                <div class="block">
+                  <div>提交首页草稿</div>
+                  <pre><code>npx huabudazi@latest work finish home --token TOKEN --file ./home.tsx --project default --port 4781</code></pre>
+                </div>
+                <p>
+                  带文件提交会先编译，编译失败可以修复草稿后重试。任务默认持续 10 分钟，耗时较长时让 Agent 用
+                  <code>work renew</code> 续期，放弃时用 <code>work cancel</code>，两者均需带页面 ID
+                  和对应凭据。
+                </p>
+              </details>
+            </section>
+            <section id="theme">
+              <h2><span>03</span>让三页共用一套设计主题</h2>
+              <p>
+                打开画布顶部的「设计系统」，在「模板」中预览其他风格。右侧切换到实际页面，比较三个页面的按钮颜色、圆角和间距。只想试色时，预览后关闭即可。想保留自己的配色，可以先「载入草稿」，调好变量后点「保存为模板」，以后在「我的模板」中复用。
+              </p>
+              <figure class="board">
+                <a href="../docs/board.png"
+                  ><img
+                    src="../docs/board.png"
+                    loading="lazy"
+                    alt="山行混合画布示例，左侧有参考素材，中间是页面流程，右侧是独立组件"
+                /></a>
+                <figcaption>山行示例还包含参考图、需求和组件。点击图片查看原图。</figcaption>
+              </figure>
+              <p>
+                每个项目共用一套变量。可以让 Agent 先用下面的命令查看项目里的实际变量，再预览
+                <code>grove</code> 模板会改动哪些值。这两条命令都不会改变项目。
+              </p>
+              <div class="block">
+                <div>查看变量和模板差异</div>
+                <pre><code>npx huabudazi@latest system css --project default --port 4781
+npx huabudazi@latest template preview grove --project default --port 4781</code></pre>
+              </div>
+              <p>
+                如果差异为空，说明相关变量已一致。需要整个项目换肤时才执行
+                <code>template apply grove --revision N</code>，带上当前项目与端口，N
+                取自刚才的预览。已有设计中写死的颜色不会自动跟随模板切换。
+              </p>
+              <div class="note">
+                <strong>为什么按钮没变？</strong>
+                <p>
+                  检查按钮是否引用了 <code>--button-bg</code> 和 <code>--button-radius</code>。用 Tailwind
+                  时可写成
+                  <code>bg-[color:var(--button-bg)] rounded-[var(--button-radius)]</code
+                  >。只有一个按钮需要特别样式时，只改这一个实例。
+                </p>
+              </div>
+            </section>
+            <section id="edit">
+              <h2><span>04</span>点选改稿，再试一遍交互</h2>
+              <ol>
+                <li>
+                  <strong>改标题。</strong
+                  >双击「探索首页」进入编辑模式。点选标题，在右侧「文本内容」中输入「周六，去看湖。」，点击「保存修改」。
+                </li>
+                <li>
+                  <strong>确认改动。</strong>选中标题后点「查看源码」，检查高亮的 TSX
+                  位置。遇到复用组件时，先确认修改范围是「仅此项」还是「组件模板」。
+                </li>
+                <li>
+                  <strong>试跳转。</strong
+                  >切换到「交互预览」。从首页点进路线详情，再打开清单。勾选水和雨衣，检查数量是否变为
+                  2，然后取消一项，看数量能否回到 1。
+                </li>
+              </ol>
+              <p>
+                若点击后没有跳转，先确认已进入交互预览。画布的连线只说明页面关系，页面代码仍需在点击时执行
+                <code>navigate('route')</code> 或 <code>navigate('kit')</code>。
+              </p>
+            </section>
+            <section id="deliver">
+              <h2><span>05</span>检查并导出项目</h2>
+              <p>
+                根据本机环境任选一条命令，检查编译结果、组件和画布素材。装有 Chrome、Chromium 或 Edge
+                时，建议用第一条，自动检查每页首屏。没有兼容浏览器时，执行第二条后手动查看各页。
+              </p>
+              <div class="block">
+                <div>完整检查，含首屏</div>
+                <pre><code>npx huabudazi@latest check --board --render --project default --port 4781</code></pre>
+              </div>
+              <div class="block">
+                <div>仅检查编译与画布素材</div>
+                <pre><code>npx huabudazi@latest check --board --project default --port 4781</code></pre>
+              </div>
+              <p>
+                核对 <code>ok</code>、<code>summary</code>
+                和警告内容。通过后，点击「导出项目」或在终端导出。下面的命令中，把
+                <code>N</code> 换成最近一次通过检查的
+                <code>revision</code> 数字。若版本变化，重新检查后再交付。
+              </p>
+              <div class="block">
+                <div>导出已检查的版本</div>
+                <pre><code>npx huabudazi@latest export --project default --port 4781 --revision N --out hike.zip</code></pre>
+              </div>
+              <p>
+                解压整个 ZIP。双击 <code>index.html</code> 查看离线预览，在
+                <code>project/</code> 找到可继续编辑的源码。若还需交付需求文档和参考素材，使用
+                <code>--mode board</code> 并另起文件名。发送前检查素材与共享文件是否适合交给对方。
+              </p>
+            </section>
+            <section id="faq">
+              <h2>常见问题</h2>
+              <details>
+                <summary>开第二个项目需要换端口吗？</summary>
+                <p>
+                  同一个服务可以容纳多个独立项目。在终端 B 运行下面的命令会创建项目
+                  <code>city</code>。已有同名项目时先核对目录，再用 <code>project open city</code> 打开。
+                </p>
+                <div class="block">
+                  <div>新建项目</div>
+                  <pre><code>npx huabudazi@latest project create city --name "城市散步" --open --port 4781</code></pre>
+                </div>
+                <p>
+                  它的地址以 <code>/p/city/</code> 结尾。让负责新项目的 Agent 使用
+                  <code>--project city</code>，另一位继续使用 <code>--project default</code>。两边都能有自己的
+                  <code>home</code> 页面。
+                </p>
+              </details>
+              <details>
+                <summary>4781 端口被占用怎么办？</summary>
+                <p>
+                  先核对是否已有画布搭子服务。如果是其他应用，保留它，给启动命令追加
+                  <code>--port 4782</code> 或其他空闲端口。后续命令、链接和给 Agent 的需求都要换成对应的端口。
+                </p>
+              </details>
+              <details>
+                <summary>设计师和 Agent 同时修改了首页怎么办？</summary>
+                <p>
+                  先保留两边的草稿。让 Agent
+                  重新读取当前页面，核对设计师已保存的改动，合并之后再提交。使用带文件的
+                  <code>work finish</code> 时，原始页面已变化会阻止覆盖。直接编辑磁盘文件没有这层保护。
+                </p>
+                <div class="block">
+                  <div>读取当前首页及其依赖</div>
+                  <pre><code>npx huabudazi@latest context home --project default --port 4781
+npx huabudazi@latest read home --project default --port 4781</code></pre>
+                </div>
+              </details>
+              <details>
+                <summary>必须安装 Skill 或配置 MCP 吗？</summary>
+                <p>
+                  都不需要。能访问本地终端、项目文件和画布服务的 Agent 就可以操作
+                  CLI。纯聊天窗口无法直接操作你的电脑。Agent 如何处理代码取决于所选服务与权限设置。
+                </p>
+                <p>
+                  有私有仓库 <code>zhangtuo723/myskill</code> 读取权限的 Codex 用户也可选用
+                  <code>$huabudazi</code>。全局安装 CLI 后执行
+                  <code>huabudazi skill install</code>，再新开会话调用。
+                </p>
+              </details>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="../"><img src="../mark.svg" width="28" height="28" alt="" />画布搭子</a>
+        <a href="../demo/">观看演示</a><a href="https://www.npmjs.com/package/huabudazi">npm</a
+        ><a href="#top">回到顶部 ↑</a>
+      </div>
+    </footer>
+    <div id="feedback" role="status"></div>
+    <script>
+      const feedback = document.getElementById('feedback')
+      let timeout
+      document.querySelectorAll('.block').forEach((block) => {
+        const bar = block.firstElementChild
+        const text = block.querySelector('pre')
+        const copy = document.createElement('button')
+        const label = block.classList.contains('brief') ? '复制需求' : '复制命令'
+        copy.type = 'button'
+        copy.textContent = label
+        copy.setAttribute('aria-label', label + ' · ' + bar.textContent.trim())
+        bar.append(copy)
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(text.textContent.trim())
+            feedback.textContent = '已复制到剪贴板'
+          } catch {
+            const selection = window.getSelection()
+            const range = document.createRange()
+            range.selectNodeContents(text)
+            selection.removeAllRanges()
+            selection.addRange(range)
+            feedback.textContent = '已选中文本，请手动复制'
+          }
+          clearTimeout(timeout)
+          timeout = setTimeout(() => {
+            feedback.textContent = ''
+          }, 2300)
+        }
+      })
+      const links = Array.from(document.querySelectorAll('.toc a'))
+      function updateNavigation() {
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+        const active = atEnd
+          ? links.at(-1)
+          : links.filter((a) => document.querySelector(a.hash).getBoundingClientRect().top <= 135).at(-1) ||
+            links[0]
+        links.forEach((a) => {
+          if (a === active) a.setAttribute('aria-current', 'location')
+          else a.removeAttribute('aria-current')
+        })
+      }
+      window.addEventListener('scroll', updateNavigation, { passive: true })
+      updateNavigation()
+    </script>
+  </body>
+</html>

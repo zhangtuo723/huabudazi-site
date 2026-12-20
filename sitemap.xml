@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://zhangtuo723.github.io/huabudazi-site/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhangtuo723.github.io/huabudazi-site/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhangtuo723.github.io/huabudazi-site/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhangtuo723.github.io/huabudazi-site/"/>
+  </url>
+  <url>
+    <loc>https://zhangtuo723.github.io/huabudazi-site/en/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://zhangtuo723.github.io/huabudazi-site/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhangtuo723.github.io/huabudazi-site/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhangtuo723.github.io/huabudazi-site/"/>
+  </url>
+  <url>
+    <loc>https://zhangtuo723.github.io/huabudazi-site/guide/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://zhangtuo723.github.io/huabudazi-site/demo/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg</video:thumbnail_loc>
+      <video:title>画布搭子 45 秒演示｜从 AI 生成设计稿到交付 React 源码</video:title>
+      <video:description>用山行徒步 App 演示 Agent 如何生成多个页面，设计师如何在画布上修改标题、定位 TSX 源码、切换项目主题并导出 ZIP。</video:description>
+      <video:content_loc>https://zhangtuo723.github.io/huabudazi-site/media/huabudazi.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-20T16:34:00+08:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

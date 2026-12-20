@@ -1,0 +1,400 @@
+/* English copy and the theme preview share the home page’s typography and controls. */
+.nav-actions a[lang] {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.nav-actions a[lang]:hover {
+  color: var(--violet);
+}
+.intro {
+  padding: clamp(42px, 4.4vw, 68px) 0 38px;
+  text-align: center;
+}
+.intro h1 {
+  font-size: clamp(35px, 4.9vw, 70px);
+  line-height: 1.15;
+  margin: 25px 0 22px;
+  letter-spacing: -0.055em;
+  font-weight: 770;
+}
+.intro h1 br {
+  display: none;
+}
+.intro .picked {
+  margin: 0;
+  padding: 0 0.14em 0.07em 0.1em;
+}
+.intro .lead {
+  max-width: 74ch;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+.intro .command {
+  font-weight: 570;
+}
+.intro .command svg {
+  margin: 0;
+  color: var(--violet);
+}
+.compatible {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.compatible strong {
+  color: #413d51;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.example-wrap {
+  max-width: 1070px;
+  padding-bottom: 5px;
+}
+.example-board {
+  border: 1px solid #2b1f501c;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 7px #ffffff80,
+    0 0 0 8px #391d6b0a,
+    0 22px 64px -30px #2e166a35;
+  background:
+    radial-gradient(#cfcbdc99 0.8px, transparent 1px) 0 0/17px 17px,
+    #f7f7fb;
+}
+.example-bar,
+.example-bar h2,
+.example-bar fieldset,
+.example-bar label,
+figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.example-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.example-bar h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.example-bar .ic {
+  color: var(--violet);
+}
+.example-bar small,
+.example-bar legend {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+}
+.example-bar fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.example-bar legend {
+  float: left;
+  padding: 0 6px 0 0;
+  line-height: 36px;
+}
+.example-bar label {
+  position: relative;
+  cursor: pointer;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 570;
+  line-height: 1.25;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.example-bar label:has(:checked) {
+  background: #f2efff;
+  border-color: #c9beff;
+  color: #5532cf;
+}
+.example-bar label:has(:focus-visible) {
+  outline: 3px solid #ab9bff;
+  outline-offset: 2px;
+}
+.example-bar input {
+  appearance: none;
+  margin: 0;
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #153d34 50%, #d0f760 50%);
+}
+.example-bar input[value='berry'] {
+  background: linear-gradient(120deg, #a12458 50%, #f8d3e0 50%);
+}
+.screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 244px));
+  justify-content: center;
+  gap: 6%;
+  padding: 25px 7% 36px;
+}
+.screens:focus-visible {
+  outline: 2px solid #8767ff;
+  outline-offset: -3px;
+}
+.screens figure {
+  margin: 0;
+  min-width: 0;
+}
+.screens figcaption {
+  margin: 0 0 10px;
+  color: #514c62;
+  font-size: 13px;
+  font-weight: 580;
+}
+.screens img {
+  width: 100%;
+  height: auto;
+  border-radius: 7% / 3.5%;
+  box-shadow:
+    0 4px 15px #2e166a12,
+    0 1px 3px #1f183421;
+}
+.screens .berry,
+.example-board:has([value='berry']:checked) .grove {
+  display: none;
+}
+.example-board:has([value='berry']:checked) .berry {
+  display: block;
+}
+.caption {
+  margin-top: 26px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.caption span {
+  display: none;
+}
+
+.section-title {
+  gap: 18px;
+}
+.section-title h2,
+.quick h2 {
+  text-wrap: balance;
+  line-height: 1.12;
+}
+.section-title a {
+  flex: none;
+}
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin-top: 32px;
+}
+.workflow h3 {
+  font-size: clamp(18px, 1.6vw, 22px);
+  letter-spacing: -0.04em;
+}
+.workflow p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.setup {
+  grid-template-columns: 1fr 1.65fr;
+  gap: 6%;
+}
+.quick p,
+.questions p {
+  line-height: 1.7;
+}
+.snippet {
+  align-items: flex-start;
+  padding: 13px 10px 13px 18px;
+}
+.snippet code,
+#prompt {
+  min-width: 0;
+  padding: 6px 0;
+}
+#command span,
+#prompt span {
+  white-space: nowrap;
+}
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+.snippet button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #ffffff0d;
+}
+.snippet button:hover {
+  background: #ffffff24;
+}
+.snippet button svg {
+  color: #ddd6f5;
+  vertical-align: middle;
+}
+.questions summary {
+  line-height: 1.4;
+}
+@media (max-width: 840px) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+  .intro h1 {
+    font-size: clamp(34px, 8vw, 58px);
+  }
+  .intro h1 br {
+    display: initial;
+  }
+  .intro .lead {
+    max-width: 57ch;
+  }
+  .screens {
+    gap: 4%;
+    padding: 20px 4% 28px;
+  }
+  .section-title {
+    display: grid;
+  }
+  .workflow {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .workflow p {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 660px) {
+  .intro {
+    padding-block: 35px 29px;
+  }
+  .intro h1 {
+    margin: 19px 0;
+    line-height: 1.24;
+    font-size: clamp(30px, 9.8vw, 54px);
+  }
+  .intro .command {
+    height: 46px;
+    font-size: 14px;
+  }
+  .compatible {
+    font-size: 13px;
+  }
+  .example-board {
+    border-radius: 16px;
+  }
+  .example-bar {
+    padding: 10px 14px;
+  }
+  .example-bar legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .example-bar small {
+    display: none;
+  }
+  .example-bar label {
+    padding: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .screens {
+    overflow-x: auto;
+    grid-template-columns: repeat(3, min(63vw, 230px));
+    justify-content: start;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    gap: 22px;
+    padding: 16px 20px 22px;
+  }
+  .screens figure {
+    scroll-snap-align: start;
+  }
+  .caption {
+    margin-top: 20px;
+    text-wrap: balance;
+  }
+  .caption span {
+    display: inline;
+  }
+  .guide article {
+    padding-left: 32px;
+  }
+  .guide .snippet {
+    width: calc(100% + 32px);
+    margin-left: -32px;
+    gap: 6px;
+    padding: 10px 7px 10px 12px;
+  }
+  .snippet code,
+  #prompt {
+    padding: 7px 0;
+  }
+  .workflow p {
+    font-size: 14px;
+  }
+  footer .wrap {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 20px;
+  }
+}
+@media (max-width: 440px) {
+  .header .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .nav-actions {
+    gap: 10px;
+  }
+  .nav-actions .pill {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .nav-actions .ic {
+    display: none;
+  }
+  .example-bar h2 {
+    width: 100%;
+  }
+  .example-bar small {
+    display: inline;
+    margin-left: auto;
+  }
+  .example-bar legend {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    overflow: visible;
+  }
+  .example-bar fieldset {
+    width: 100%;
+    gap: 5px;
+  }
+  .example-bar label:first-of-type {
+    margin-left: auto;
+  }
+  footer .brand img {
+    display: none;
+  }
+}
