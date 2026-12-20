@@ -4,7 +4,11 @@
 
 HuabuDazi helps designers turn ideas into interactive prototypes and give developers static pages, assets and editable React components.
 
-HuabuDazi works through a local CLI. Agents such as Codex, Claude Code, and WorkBuddy need local command execution and project file access. No MCP server or agent-specific skill is required. The optional Codex skill is in a separate private repository.
+HuabuDazi works through a local CLI. Agents such as Codex, Claude Code, and WorkBuddy need local command execution and project file access. No MCP server or agent-specific skill is required.
+
+## Optional Codex skill
+
+The [HuabuDazi skill for Codex](https://github.com/zhangtuo723/myskill/tree/main/skills/huabudazi) is publicly available. With Git installed, run `npm install -g huabudazi` to install the CLI globally, then run `huabudazi skill install`. Start a new Codex session and enter `$huabudazi` followed by your design brief. Other agents can use the CLI directly without installing the skill.
 
 ## Design handoff
 
