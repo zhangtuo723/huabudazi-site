@@ -1,8 +1,15 @@
 # 画布搭子 (HuabuDazi)
 
-> 本地无限设计画布与 CLI。能在本机执行命令和读写项目文件的 Agent 可以生成和更新 React / TSX 页面。设计师可以点选改稿、查看定位到的源码并导出项目。
+> 画布搭子帮助设计师快速生成可点击的设计稿，在画布上改稿，定稿后将静态页面、素材、样式和 React 源码打包交付。研发可以复用页面并接入真实业务数据。
+
+HuabuDazi helps designers turn ideas into interactive prototypes and give developers static pages, assets and editable React components.
 
 HuabuDazi works through a local CLI. Agents such as Codex, Claude Code, and WorkBuddy need local command execution and project file access. No MCP server or agent-specific skill is required. The optional Codex skill is in a separate private repository.
+
+## Design handoff
+
+- [山行交互原型](https://zhangtuo723.github.io/huabudazi-site/sample/): 导出的静态页面，可查看路线和操作装备清单。
+- [山行设计交付包](https://zhangtuo723.github.io/huabudazi-site/media/shanxing.zip): ZIP 里有离线预览、SVG 素材、设计变量及三页 React 源码。解压后先打开 index.html。仅含前端原型。
 
 ## Product
 

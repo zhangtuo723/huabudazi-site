@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>画布搭子 HuabuDazi · AI 设计画布与 React 可视化编辑 CLI</title>
+    <title>画布搭子 HuabuDazi · AI 快速生成设计稿，交付静态页面与源码</title>
     <meta
       name="description"
-      content="画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。"
+      content="画布搭子帮设计师把一句想法快速变成可点击的多页设计稿。在画布上修改文案和配色，定稿后打包静态页面、样式、素材与 React 源码，方便研发继续开发。"
     />
     <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
@@ -38,9 +38,9 @@
             "@type": "WebPage",
             "@id": "https://zhangtuo723.github.io/huabudazi-site/#page",
             "url": "https://zhangtuo723.github.io/huabudazi-site/",
-            "name": "画布搭子 HuabuDazi · AI 设计画布与 React 可视化编辑 CLI",
+            "name": "画布搭子 HuabuDazi · AI 快速生成设计稿，交付静态页面与源码",
             "inLanguage": "zh-CN",
-            "description": "画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。",
+            "description": "画布搭子帮设计师把一句想法快速变成可点击的多页设计稿。在画布上修改文案和配色，定稿后打包静态页面、样式、素材与 React 源码，方便研发继续开发。",
             "isPartOf": {
               "@id": "https://zhangtuo723.github.io/huabudazi-site/#site"
             },
@@ -59,17 +59,17 @@
             "operatingSystem": "Windows, macOS, Linux",
             "softwareVersion": "0.3.2",
             "softwareRequirements": "Node.js 22.13+, npm",
-            "description": "画布搭子（HuabuDazi）是本地无限设计画布。用 Codex、Claude Code、WorkBuddy 等 Agent 生成 React 页面，点选改稿，同步 TSX 源码，导出可继续开发的项目。",
+            "description": "画布搭子帮设计师把一句想法快速变成可点击的多页设计稿。在画布上修改文案和配色，定稿后打包静态页面、样式、素材与 React 源码，方便研发继续开发。",
             "installUrl": "https://www.npmjs.com/package/huabudazi",
             "sameAs": "https://www.npmjs.com/package/huabudazi",
             "screenshot": "https://zhangtuo723.github.io/huabudazi-site/docs/board.png",
             "image": "https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg",
             "featureList": [
-              "本地无限画布",
-              "用 CLI 生成和修改 React / TSX 页面",
+              "用 AI 快速生成多页设计稿",
+              "在本地无限画布上预览交互",
               "项目设计变量与主题",
               "点选改稿与源码定位",
-              "导出源码和离线预览"
+              "打包交付静态页面、素材、样式和 React 源码"
             ],
             "subjectOf": [
               {
@@ -86,10 +86,10 @@
       }
     </script>
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="画布搭子 · 和你的 AI 一起设计" />
+    <meta property="og:title" content="画布搭子 · 说出想法，快速出稿" />
     <meta
       property="og:description"
-      content="从需求到 React 页面，和任意能执行本地命令的 Agent 共用一张无限画布。"
+      content="画布搭子帮设计师把一句想法快速变成可点击的多页设计稿。在画布上修改文案和配色，定稿后打包静态页面、样式、素材与 React 源码，方便研发继续开发。"
     />
     <meta property="og:image" content="https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg" />
     <link rel="canonical" href="https://zhangtuo723.github.io/huabudazi-site/" />
@@ -126,7 +126,7 @@
       </style></noscript
     >
   </head>
-  <body>
+  <body class="product-home">
     <a class="skip" href="#main">跳至正文</a>
     <header class="header">
       <div class="wrap nav">
@@ -134,18 +134,12 @@
           ><img src="mark.svg" width="34" height="34" alt="" />画布搭子</a
         >
         <nav id="navlinks">
-          <a href="#canvas">交互画布</a><a href="#film">使用演示</a><a href="#start">快速上手</a
-          ><a href="guide/">Agent 教程</a><a href="#faq">常见问题</a
+          <a href="#canvas">示例画布</a><a href="#handoff">研发交付</a><a href="#film">使用演示</a
+          ><a href="#start">快速上手</a><a href="#faq">常见问题</a
           ><a href="en/" lang="en" hreflang="en">English</a>
         </nav>
         <div class="nav-actions">
-          <a
-            class="npm-link"
-            href="https://www.npmjs.com/package/huabudazi"
-            target="_blank"
-            rel="noopener"
-            aria-label="在新窗口打开 npm 包"
-            >npm <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg></a
+          <a class="how-link" href="guide/">设计教程</a
           ><a class="pill dark" href="#start"
             >开始使用 <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowRight" /></svg
           ></a>
@@ -159,18 +153,14 @@
       <section id="top" class="hero">
         <div class="backdrop"></div>
         <div class="heading wrap">
-          <a
-            class="release"
-            href="https://www.npmjs.com/package/huabudazi/v/0.3.2"
-            target="_blank"
-            rel="noopener"
-            ><span>v0.3.2</span>画布搭子已上线 npm
+          <a class="release" href="#handoff"
+            ><span>AI 设计画布</span>从创意到研发交付
             <svg class="ic" aria-hidden="true"><use href="icons.svg#ChevronRight" /></svg
           ></a>
           <h1>
-            <span class="sr-only">画布搭子 HuabuDazi · </span>和 AI 一起，<br class="mobile" />在画布上<span
+            <span class="sr-only">画布搭子 HuabuDazi · </span>说出想法，<br class="mobile" />快速<span
               class="picked"
-              >设计<i></i><i></i><i></i><i></i
+              >出稿<i></i><i></i><i></i><i></i
               ><span class="pointer" aria-hidden="true"
                 ><svg viewBox="0 0 40 44">
                   <path
@@ -184,21 +174,23 @@
             >
           </h1>
           <p class="lead">
-            让 Agent 生成 React 页面，在本地无限画布上直接改稿。<br class="mobile" />每次保存，源码同步更新。
+            用 AI 生成可点击的多页设计稿，在画布上直接改。<br />定稿后，把静态页面、素材和源码一起交给研发。
           </p>
           <div class="hero-actions">
             <button class="pill purple play-demo">
               <svg class="ic" aria-hidden="true"><use href="icons.svg#Play" /></svg> 观看演示
               <span>00:45</span>
             </button>
-            <button class="command" data-copy="npx huabudazi@latest --empty --open" aria-label="复制启动命令">
-              <b>$</b><code>npx huabudazi@latest --empty --open</code
-              ><svg class="ic" aria-hidden="true"><use href="icons.svg#Copy" /></svg>
-            </button>
+            <a class="command" href="media/shanxing.zip" download="shanxing.zip"
+              ><svg class="ic" aria-hidden="true"><use href="icons.svg#Download" /></svg>下载交付样例</a
+            >
           </div>
           <div class="agents">
-            <span>适配所有能运行本地命令、读写文件的 Agent</span>
-            <div><b>Codex</b><em></em><b>Claude Code</b><em></em><b>WorkBuddy</b><em></em><b>更多</b></div>
+            <span>配合你熟悉的 AI 使用</span>
+            <div>
+              <b>Codex</b><em></em><b>Claude Code</b><em></em><b>WorkBuddy</b><em></em
+              ><a href="#start">更多 Agent</a>
+            </div>
           </div>
         </div>
         <div id="canvas" class="canvas-wrap wrap">
@@ -317,15 +309,62 @@
           </div>
           <p class="hint">
             <svg class="ic" aria-hidden="true"><use href="icons.svg#Hand" /></svg>
-            拖动画布，试试切换主题。示例中的操作不会修改本地文件。
+            拖动画布，试试切换主题。下方可以体验定稿。
           </p>
+        </div>
+      </section>
+      <section id="handoff" class="handoff wrap" aria-labelledby="handoff-title">
+        <div class="deliver-copy">
+          <span class="kicker">设计交付</span>
+          <h2 id="handoff-title">定稿后，研发拿到什么？</h2>
+          <p>拿「山行」试试。从首页点进路线详情，再把路线加入行程。这里展示的就是交付包里的静态页面。</p>
+          <ul class="deliver-list">
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#PanelsTopLeft" /></svg>
+              <div>
+                <h3>能点开体验的静态页面</h3>
+                <p>解压后双击 <code>index.html</code>，离线也能试用页面跳转和按钮交互。</p>
+              </div>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#Palette" /></svg>
+              <div>
+                <h3>定稿用的素材和样式</h3>
+                <p>地图、插图、配色、间距和圆角都有对应文件，研发可以直接取用。</p>
+              </div>
+            </li>
+            <li>
+              <svg class="ic" aria-hidden="true"><use href="icons.svg#CodeXml" /></svg>
+              <div>
+                <h3>能接着开发的源码</h3>
+                <p>
+                  三页 React 源码和共享组件都在
+                  <code>project/</code> 中。研发可以复用页面，再接入真实数据和业务逻辑。
+                </p>
+              </div>
+            </li>
+          </ul>
+          <div class="handoff-links">
+            <a class="pill dark" href="media/shanxing.zip" download="shanxing.zip"
+              ><svg class="ic" aria-hidden="true"><use href="icons.svg#Download" /></svg>下载山行交付包</a
+            ><a href="sample/" target="_blank" rel="noopener"
+              >单独打开原型 <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="deliver-view">
+          <iframe
+            src="sample/"
+            title="山行定稿 · 试用静态页面，点「查看路线」进入路线详情"
+            loading="lazy"
+          ></iframe>
         </div>
       </section>
       <section id="film" class="film section wrap">
         <div class="section-title">
           <div>
             <span class="kicker">PRODUCT FILM</span>
-            <h2>从一句需求，到交付源码</h2>
+            <h2>看一款徒步 App 如何从想法变成定稿</h2>
           </div>
           <a href="media/huabudazi.mp4" download="HuabuDazi.mp4"
             ><svg class="ic" aria-hidden="true"><use href="icons.svg#Download" /></svg> 下载 1080p 演示视频</a
@@ -350,11 +389,11 @@
           </button>
         </div>
         <div class="chapters" aria-label="视频章节">
-          <button data-time="0"><small>00:00</small><strong>选择你的 Agent</strong></button>
-          <button data-time="9"><small>00:09</small><strong>生成多页设计稿</strong></button>
-          <button data-time="18"><small>00:18</small><strong>点选改稿与源码定位</strong></button>
-          <button data-time="29"><small>00:29</small><strong>切换设计主题</strong></button>
-          <button data-time="37"><small>00:37</small><strong>导出项目</strong></button>
+          <button data-time="0"><small>00:00</small><strong>一句想法出初稿</strong></button>
+          <button data-time="9"><small>00:09</small><strong>点击试用原型</strong></button>
+          <button data-time="18"><small>00:18</small><strong>改文案、换主题</strong></button>
+          <button data-time="29"><small>00:29</small><strong>打包静态页面和素材</strong></button>
+          <button data-time="37"><small>00:37</small><strong>研发接手源码</strong></button>
         </div>
         <a class="docs more-film" href="demo/">看完整演示与分章文字稿 <span aria-hidden="true">↗</span></a>
       </section>
@@ -363,13 +402,13 @@
           <div class="setup">
             <div>
               <span class="kicker">QUICK START</span>
-              <h2>用你熟悉的 Agent<br />开始设计</h2>
+              <h2>从你的第一个<br />想法开始</h2>
               <p>
                 Codex、Claude Code、WorkBuddy，或任何能在本地执行命令、读写项目文件的 Agent，都可以使用同一套
                 CLI。无需配置 MCP。
               </p>
               <a class="docs" href="guide/"
-                >查看完整 Agent 教程
+                >跟着设计教程做一遍
                 <svg class="ic" aria-hidden="true"><use href="icons.svg#ArrowUpRight" /></svg
               ></a>
             </div>
@@ -380,7 +419,7 @@
                 <p>
                   安装
                   <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 22.13+</a
-                  >，在新建的空目录运行命令并保留终端窗口。若已从首屏启动空白画布，可跳到第 2 步。
+                  >，在新建的空目录运行命令并保留终端窗口。若画布已启动，直接进行第 2 步。
                 </p>
                 <button class="snippet" data-copy="npx huabudazi@latest --empty --open">
                   <code>npx huabudazi@latest --empty --open</code
@@ -389,7 +428,7 @@
               </article>
               <article>
                 <span>2</span>
-                <h3>把需求交给 Agent</h3>
+                <h3>把你的想法告诉 AI</h3>
                 <p>示例使用默认端口 4781。若启动时指定了其他端口，请替换后再发给 Agent。</p>
                 <button class="snippet prompt" data-copy>
                   <span
@@ -403,7 +442,7 @@
               </article>
               <article>
                 <span>3</span>
-                <h3>在画布上完成最后的调整</h3>
+                <h3>改到满意，打包交付</h3>
                 <p>
                   双击页面，选择文字或按钮，修改属性后点「保存修改」。用「交互预览」检查跳转，最后导出包含
                   React 源码和离线预览的 ZIP。
@@ -424,8 +463,9 @@
               画布搭子是做什么的？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
             </summary>
             <p>
-              画布搭子（HuabuDazi）是一款本地无限设计画布和命令行工具。Agent 生成 React
-              页面，设计师直接在画布上修改文案、尺寸和颜色。保存后，修改会同步到项目源码。
+              设计师描述一个想法，就能让 AI
+              生成可交互的设计稿。你可以在画布上改文案、调间距、换主题，保存时源码同步更新。定稿后，一份 ZIP
+              就能把静态页面、素材和可编辑的源码交给研发。
             </p>
           </details>
           <details open>
@@ -462,8 +502,8 @@
               导出后可以继续开发吗？ <svg class="ic" aria-hidden="true"><use href="icons.svg#Plus" /></svg>
             </summary>
             <p>
-              可以。项目 ZIP 包含可编辑源码、样式、引用素材和离线预览。解压后打开 index.html 查看效果，或用
-              CLI 重新打开 project 目录继续设计。
+              可以。研发可以打开静态页面核对交互，复用 React
+              组件、样式和素材，再接入团队的接口和真实数据。导出的是前端原型，登录、支付等业务功能还需要研发实现。
             </p>
           </details>
         </div>

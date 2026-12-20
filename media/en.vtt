@@ -1,58 +1,53 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:03.400
-HuabuDazi. Design with AI on a shared canvas.
+00:00:00.000 --> 00:00:01.575
+A designer has an idea for a weekend hiking app.
 
-00:00:03.450 --> 00:00:06.150
-Codex, Claude Code, WorkBuddy and more.
-Agents need local CLI and project file access.
+00:00:01.590 --> 00:00:04.035
+Choose a trail, check the distance
+and pack for the hike.
 
-00:00:06.200 --> 00:00:08.950
-Start in a fresh directory.
-npx huabudazi@latest --empty --open
+00:00:04.050 --> 00:00:06.625
+AI creates a first draft on the canvas.
 
-00:00:09.000 --> 00:00:12.300
-Ask your agent to design a weekend hiking app
-with a home screen, trail details and a packing list.
+00:00:06.640 --> 00:00:08.985
+Three screens are ready to review.
 
-00:00:12.400 --> 00:00:15.500
-Watch individual pages update or appear
-as the agent works.
+00:00:09.000 --> 00:00:11.545
+Try the clickable prototype with the team.
 
-00:00:15.600 --> 00:00:17.950
-Double-click the home screen to edit it.
+00:00:11.560 --> 00:00:15.265
+Open the trail details to see the distance
+and estimated hiking time.
 
-00:00:18.000 --> 00:00:20.250
-Select the heading in Edit mode.
+00:00:15.280 --> 00:00:17.985
+Back on the canvas, select the home screen title.
 
-00:00:20.300 --> 00:00:23.150
-Change the text to “A Saturday at the lake.”
-The preview updates as you type.
+00:00:18.000 --> 00:00:20.175
+Change the heading to “A Saturday at the lake.”
 
-00:00:23.200 --> 00:00:25.450
-Save the change, then open the source viewer.
+00:00:20.190 --> 00:00:21.815
+Review the change and save it.
 
-00:00:25.500 --> 00:00:28.950
-The new heading is on line 20
-of pages/home.tsx in this demo.
+00:00:21.830 --> 00:00:24.955
+Preview themes in the design system.
 
-00:00:29.000 --> 00:00:32.050
-Open the design system and browse templates.
+00:00:24.970 --> 00:00:28.985
+Apply Berry. Shared colors change across all three screens.
 
-00:00:32.100 --> 00:00:33.950
-Preview the Berry theme and apply it.
-
-00:00:34.000 --> 00:00:36.950
-Elements using the same design tokens
-update across all three screens.
-
-00:00:37.000 --> 00:00:39.350
+00:00:29.000 --> 00:00:31.775
 Choose Design Project from the export menu.
 
-00:00:39.400 --> 00:00:41.400
-Get a ZIP with React source, styles,
-assets and an offline preview.
+00:00:31.790 --> 00:00:34.265
+Unzip and open index.html to try the prototype offline.
 
-00:00:41.450 --> 00:00:44.980
-HuabuDazi
-npx huabudazi@latest --empty --open
+00:00:34.280 --> 00:00:36.985
+Source code, styles and assets come in the same ZIP.
+
+00:00:37.000 --> 00:00:41.695
+The saved heading is already in the source.
+Developers can reuse the screens and connect live data.
+
+00:00:41.710 --> 00:00:44.985
+HuabuDazi. Turn an idea into a prototype
+and hand off the code.

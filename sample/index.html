@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta name="robots" content="noindex,follow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; frame-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>设计预览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --ink: #242336;
+        --surface: #fff;
+        --canvas: #f6f6f8;
+        --dots: #d6d6df;
+        --rule: #e4e3ec;
+        --subtle: #6f6d7c;
+        --highlight: #f5f2ff;
+        --accent: #5b42b5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --ink: #f0f0f5;
+          --surface: #22232c;
+          --canvas: #16171e;
+          --dots: #393b47;
+          --rule: #41434f;
+          --subtle: #b9bbcb;
+          --highlight: #393352;
+          --accent: #c4b6ff;
+        }
+      }
+      body {
+        color: var(--ink);
+        background: var(--canvas);
+        font:
+          14px system-ui,
+          sans-serif;
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--rule);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(332px, 1fr);
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        font-variant-numeric: tabular-nums;
+      }
+      .identity,
+      nav,
+      .tools,
+      button {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .identity {
+        gap: 10px;
+        font-size: 15px;
+      }
+      .identity svg {
+        width: 30px;
+        flex: none;
+      }
+      strong,
+      select {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tools {
+        justify-content: flex-end;
+      }
+      button,
+      select {
+        flex: none;
+        color: inherit;
+        height: 36px;
+        font: inherit;
+        font-size: 13px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 0 8px;
+      }
+      button {
+        width: 36px;
+        justify-content: center;
+        border-color: transparent;
+      }
+      button svg,
+      .locale svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        width: 18px;
+      }
+      button:hover:not(:disabled),
+      select:hover {
+        background: var(--highlight);
+        color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.33;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      #menu {
+        width: clamp(142px, 21vw, 288px);
+      }
+      #count {
+        font-size: 12px;
+        color: var(--subtle);
+        white-space: nowrap;
+        padding: 0 4px;
+      }
+      #zoom {
+        min-width: 0;
+        flex: 0 1 auto;
+        width: 160px;
+      }
+      .locale {
+        position: relative;
+        display: grid;
+      }
+      .locale svg {
+        position: absolute;
+        left: 9px;
+        align-self: center;
+        pointer-events: none;
+      }
+      #language {
+        width: 120px;
+        padding-left: 31px;
+      }
+      main {
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        padding: 20px;
+        overflow: auto;
+        background: radial-gradient(var(--dots) 1px, transparent 1px) center / 20px 20px;
+      }
+      #viewport {
+        margin: auto;
+        flex: none;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow:
+          0 10px 40px #22213a14,
+          0 1px 4px #22213a10;
+        background: white;
+      }
+      iframe {
+        color-scheme: light;
+        display: block;
+        border: 0;
+        transform-origin: top left;
+      }
+      #notice {
+        pointer-events: none;
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 20px;
+        width: max-content;
+        max-width: 92vw;
+        padding: 12px 16px;
+        background: var(--ink);
+        color: var(--surface);
+        border-radius: 10px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      #notice:empty {
+        display: none;
+      }
+      @media (max-width: 1024px) {
+        header {
+          grid-template-columns: minmax(0, 1fr) auto;
+          padding: 8px;
+          gap: 6px;
+        }
+        .identity {
+          gap: 6px;
+          font-size: 14px;
+        }
+        .identity svg {
+          width: 24px;
+        }
+        nav {
+          grid-column: 1/-1;
+          grid-row: 2;
+          gap: 4px;
+        }
+        #menu {
+          flex: 1;
+          min-width: 0;
+        }
+        button,
+        select {
+          height: 40px;
+        }
+        button {
+          width: 40px;
+        }
+        main {
+          padding: 8px;
+        }
+      }
+      @media (max-height: 475px) and (min-width: 481px) {
+        header {
+          grid-template-columns: minmax(0, 1fr) auto;
+          padding: 5px;
+          gap: 4px;
+        }
+        .identity {
+          display: none;
+        }
+        nav {
+          grid-column: 1;
+          grid-row: 1;
+          gap: 0;
+        }
+        #menu {
+          flex: 1;
+          min-width: 0;
+        }
+        button,
+        select {
+          height: 34px;
+        }
+        main {
+          padding: 6px;
+        }
+      }
+      @media (max-width: 480px), (max-height: 475px) and (max-width: 630px) {
+        .locale svg {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        #language {
+          appearance: none;
+          width: 38px;
+          padding: 0;
+          color: transparent;
+        }
+        #language option {
+          color: var(--ink);
+          background: var(--surface);
+        }
+        #zoom {
+          width: 151px;
+        }
+      }
+      @media (max-height: 475px) and (max-width: 480px) {
+        header {
+          padding: 4px 6px;
+          gap: 3px;
+        }
+        button,
+        select {
+          height: 32px;
+        }
+        main {
+          padding: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#7053ee" />
+          <path
+            d="M6 12a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-6l-5 4v-5a5 5 0 0 1-2-4Z"
+            fill="#c4baff"
+          />
+          <path
+            d="M12 17a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5a5 5 0 0 1-2 4v4l-5-3h-6a5 5 0 0 1-5-5Z"
+            fill="white"
+          />
+          <path d="M18 18v3m6-3v3" stroke="#7053ee" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <strong></strong>
+      </div>
+      <nav aria-label="切换页面">
+        <button id="previous" aria-label="上一页" title="上一页 (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7" /></svg>
+        </button>
+        <select id="menu" aria-label="页面"></select>
+        <span id="count" aria-live="polite"></span>
+        <button id="next" aria-label="下一页" title="下一页 (→)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7" /></svg>
+        </button>
+      </nav>
+      <div class="tools">
+        <button id="restart" aria-label="重新加载当前页" title="重新加载当前页">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 11a8.5 8.5 0 1 1 2 6M3.5 4v7h7" />
+          </svg>
+        </button>
+        <select id="zoom" aria-label="缩放" title="适应窗口 (0) · 实际大小 (1)">
+          <option value="fit">适应窗口</option>
+          <option value="0.5">50%</option>
+          <option value="0.75">75%</option>
+          <option value="1">实际大小 · 100%</option>
+          <option value="1.25">125%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select>
+        <label class="locale">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+          </svg>
+          <select id="language" aria-label="工具栏语言">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main aria-label="设计预览">
+      <div id="viewport"></div>
+    </main>
+    <div role="status" id="notice"></div>
+    <script id="spec" type="application/json">
+      {"name":"山行 · 周末徒步","pages":[{"id":"home","name":"探索首页","x":492,"y":68,"width":344,"height":700},{"id":"route","name":"路线详情","x":886,"y":68,"width":344,"height":700},{"id":"kit","name":"出行清单","x":1326,"y":68,"width":344,"height":700}]}
+    </script>
+    <script>
+      const $ = (selector) => document.querySelector(selector)
+      const { name, pages } = JSON.parse($('#spec').textContent)
+      const messages = {
+        'zh-CN': {
+          language: '工具栏语言',
+          navigation: '切换页面',
+          page: '页面',
+          previous: '上一页',
+          next: '下一页',
+          restart: '重新加载当前页',
+          zoom: '缩放',
+          fit: '适应窗口',
+          actual: '实际大小',
+          preview: '设计预览',
+          frame: '页面预览',
+          missing: '页面尚未加载，请完整解压 ZIP 后重新打开 index.html。',
+          unknown: '未找到目标页面，请从上方菜单选择。',
+          invalid: '未找到指定页面，已打开第一个页面。',
+        },
+        'zh-TW': {
+          language: '工具列語言',
+          navigation: '切換頁面',
+          page: '頁面',
+          previous: '上一頁',
+          next: '下一頁',
+          restart: '重新載入目前頁面',
+          zoom: '縮放',
+          fit: '符合視窗',
+          actual: '實際大小',
+          preview: '設計預覽',
+          frame: '頁面預覽',
+          missing: '頁面尚未載入。請完整解壓縮 ZIP 後重新開啟 index.html。',
+          unknown: '找不到目標頁面，請從上方選單選擇。',
+          invalid: '找不到指定頁面，已開啟第一頁。',
+        },
+        en: {
+          language: 'Toolbar language',
+          navigation: 'Page navigation',
+          page: 'Page',
+          previous: 'Previous page',
+          next: 'Next page',
+          restart: 'Reload current page',
+          zoom: 'Zoom',
+          fit: 'Fit window',
+          actual: 'Actual size',
+          preview: 'Design preview',
+          frame: 'Page preview',
+          missing: 'The page did not load. Extract the entire ZIP and reopen index.html.',
+          unknown: 'Page not found. Choose a page from the menu above.',
+          invalid: 'The requested page was not found. Opened the first page.',
+        },
+        ja: {
+          language: 'ツールバーの言語',
+          navigation: 'ページの切り替え',
+          page: 'ページ',
+          previous: '前のページ',
+          next: '次のページ',
+          restart: '現在のページを再読み込み',
+          zoom: 'ズーム',
+          fit: '全体表示',
+          actual: '実寸',
+          preview: 'デザインプレビュー',
+          frame: 'ページプレビュー',
+          missing: 'ページを読み込めません。ZIP をすべて展開してから index.html を開き直してください。',
+          unknown: '移動先が見つかりません。上のメニューからページを選んでください。',
+          invalid: '指定のページが見つからないため、最初のページを開きました。',
+        },
+        ko: {
+          language: '도구 모음 언어',
+          navigation: '페이지 전환',
+          page: '페이지',
+          previous: '이전 페이지',
+          next: '다음 페이지',
+          restart: '현재 페이지 새로고침',
+          zoom: '확대/축소',
+          fit: '창에 맞춤',
+          actual: '실제 크기',
+          preview: '디자인 미리보기',
+          frame: '페이지 미리보기',
+          missing:
+            '페이지를 불러오지 못했습니다. ZIP 파일 전체를 압축 해제하고 index.html을 다시 여세요.',
+          unknown: '해당 페이지를 찾지 못했습니다. 위 메뉴에서 페이지를 선택하세요.',
+          invalid: '요청한 페이지를 찾지 못해 첫 페이지를 열었습니다.',
+        },
+        fr: {
+          language: 'Langue de la barre d’outils',
+          navigation: 'Navigation entre les pages',
+          page: 'Page',
+          previous: 'Page précédente',
+          next: 'Page suivante',
+          restart: 'Recharger cette page',
+          zoom: 'Zoom',
+          fit: 'Ajuster',
+          actual: 'Taille réelle',
+          preview: 'Aperçu de la maquette',
+          frame: 'Aperçu de la page',
+          missing:
+            'La page ne s’est pas chargée. Décompressez tout le fichier ZIP et rouvrez index.html.',
+          unknown: 'Page introuvable. Choisissez une page dans le menu en haut.',
+          invalid: 'La page demandée est introuvable. La première page a été ouverte.',
+        },
+        de: {
+          language: 'Sprache der Werkzeugleiste',
+          navigation: 'Seitennavigation',
+          page: 'Seite',
+          previous: 'Vorherige Seite',
+          next: 'Nächste Seite',
+          restart: 'Aktuelle Seite neu laden',
+          zoom: 'Zoom',
+          fit: 'Einpassen',
+          actual: 'Originalgröße',
+          preview: 'Designvorschau',
+          frame: 'Seitenvorschau',
+          missing:
+            'Die Seite konnte nicht geladen werden. Entpacke die gesamte ZIP-Datei und öffne index.html erneut.',
+          unknown: 'Zielseite nicht gefunden. Wähle oben im Menü eine Seite aus.',
+          invalid: 'Die angeforderte Seite wurde nicht gefunden. Die erste Seite wurde geöffnet.',
+        },
+        es: {
+          language: 'Idioma de la barra de herramientas',
+          navigation: 'Navegación de páginas',
+          page: 'Página',
+          previous: 'Página anterior',
+          next: 'Página siguiente',
+          restart: 'Recargar página actual',
+          zoom: 'Zoom',
+          fit: 'Ajustar',
+          actual: 'Tamaño real',
+          preview: 'Vista previa del diseño',
+          frame: 'Vista previa de la página',
+          missing: 'No se pudo cargar la página. Extrae todo el ZIP y vuelve a abrir index.html.',
+          unknown: 'No se encontró la página. Elige una en el menú superior.',
+          invalid: 'No se encontró la página solicitada. Se abrió la primera página.',
+        },
+      }
+      const menu = $('#menu'),
+        language = $('#language'),
+        zoom = $('#zoom'),
+        area = $('main'),
+        viewport = $('#viewport')
+      $('strong').textContent = $('strong').title = name
+      for (const page of pages) menu.add(new Option(page.name, page.id))
+      $('#previous').disabled = $('#next').disabled = pages.length < 2
+      let current, frame, timeout, dismiss, activeNotice, text
+      const languageKey = 'huabudazi.offline.language.v1'
+      function localize(locale) {
+        const id = Object.hasOwn(messages, locale) ? locale : 'zh-CN'
+        document.documentElement.lang = language.value = id
+        text = messages[id]
+        const label = (selector, value, shortcut = '') => {
+          const element = $(selector)
+          element.setAttribute('aria-label', value)
+          element.title = value + shortcut
+        }
+        label('#language', text.language)
+        label('#previous', text.previous, ' (←)')
+        label('#next', text.next, ' (→)')
+        label('#restart', text.restart)
+        $('nav').setAttribute('aria-label', text.navigation)
+        area.setAttribute('aria-label', text.preview)
+        menu.setAttribute('aria-label', text.page)
+        zoom.setAttribute('aria-label', text.zoom)
+        zoom.title = text.fit + ' (0) · ' + text.actual + ' (1)'
+        zoom.querySelector('[value="1"]').textContent = text.actual + ' · 100%'
+        if (activeNotice) $('#notice').textContent = text[activeNotice]
+        if (frame) {
+          frame.title = text.frame
+          resize()
+        }
+      }
+      // Local files may have no storage access. The toolbar works in memory.
+      let preferred
+      try {
+        preferred = localStorage.getItem(languageKey)
+      } catch {}
+      localize(preferred)
+      language.onchange = () => {
+        localize(language.value)
+        try {
+          localStorage.setItem(languageKey, language.value)
+        } catch {}
+      }
+      function notice(key) {
+        clearTimeout(dismiss)
+        activeNotice = key
+        $('#notice').textContent = key ? text[key] : ''
+        if (key && key !== 'missing') dismiss = setTimeout(() => notice(), 4000)
+      }
+      function resize() {
+        const padding = parseFloat(getComputedStyle(area).paddingLeft) * 2
+        const fit = Math.max(
+          0.01,
+          Math.min(
+            1,
+            (area.clientWidth - padding) / current.width,
+            (area.clientHeight - padding) / current.height,
+          ),
+        )
+        const scale = zoom.value === 'fit' ? fit : Number(zoom.value)
+        zoom.options[0].textContent = text.fit + ' · ' + Math.round(fit * 100) + '%'
+        frame.style.transform = 'scale(' + scale + ')'
+        viewport.style.width = current.width * scale + 'px'
+        viewport.style.height = current.height * scale + 'px'
+      }
+      function show(id, remember = false) {
+        const page = pages.find((p) => p.id === id)
+        if (!page) {
+          notice('unknown')
+          return
+        }
+        current = page
+        menu.value = page.id
+        menu.title = page.name + ' · ' + page.width + ' × ' + page.height
+        $('#count').textContent = menu.selectedIndex + 1 + ' / ' + pages.length
+        document.title = page.name + ' · ' + name
+        if (remember) location.hash = page.id
+        clearTimeout(timeout)
+        notice()
+        // A fresh frame avoids stale postMessages and extra iframe history entries.
+        frame = document.createElement('iframe')
+        frame.setAttribute('sandbox', 'allow-scripts')
+        frame.title = text.frame
+        frame.width = page.width
+        frame.height = page.height
+        frame.src = './preview/' + page.id + '.html'
+        viewport.replaceChildren(frame)
+        resize()
+        area.scrollTo(0, 0)
+        timeout = setTimeout(() => notice('missing'), 4000)
+      }
+      function step(delta) {
+        if (pages.length > 1)
+          show(pages[(menu.selectedIndex + delta + pages.length) % pages.length].id, true)
+      }
+      menu.onchange = () => show(menu.value, true)
+      zoom.onchange = resize
+      $('#previous').onclick = () => step(-1)
+      $('#next').onclick = () => step(1)
+      $('#restart').onclick = () => show(current.id)
+      window.addEventListener('message', (event) => {
+        if (event.source !== frame.contentWindow) return
+        if (event.data?.type === 'navigate') show(event.data.id, true)
+        if (event.data?.type === 'preview-ready') {
+          clearTimeout(timeout)
+          if (activeNotice === 'missing') notice()
+        }
+      })
+      window.addEventListener('keydown', (event) => {
+        if (
+          event.altKey ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.target.tagName === 'SELECT'
+        )
+          return
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          step(event.key === 'ArrowLeft' ? -1 : 1)
+        } else if (event.key === '0' || event.key === '1') {
+          zoom.value = event.key === '0' ? 'fit' : '1'
+          resize()
+        } else return
+        event.preventDefault()
+      })
+      function route() {
+        const id = location.hash.slice(1) || pages[0].id
+        if (current?.id === id) return
+        if (!pages.some((p) => p.id === id)) {
+          show(pages[0].id)
+          notice('invalid')
+        } else show(id)
+      }
+      route()
+      window.addEventListener('hashchange', route)
+      new ResizeObserver(resize).observe(area)
+    </script>
+  </body>
+</html>

@@ -23,11 +23,11 @@
     <lastmod>2026-12-20</lastmod>
     <video:video>
       <video:thumbnail_loc>https://zhangtuo723.github.io/huabudazi-site/media/cover.jpg</video:thumbnail_loc>
-      <video:title>画布搭子 45 秒演示｜从 AI 生成设计稿到交付 React 源码</video:title>
-      <video:description>用山行徒步 App 演示 Agent 如何生成多个页面，设计师如何在画布上修改标题、定位 TSX 源码、切换项目主题并导出 ZIP。</video:description>
+      <video:title>画布搭子 45 秒演示｜设计师从想法出稿，到交付静态页面与源码</video:title>
+      <video:description>从一个周末徒步 App 的想法开始，看设计师用 AI 生成三页设计稿、试用交互、调整文案和配色，再将静态页面、样式、素材和 React 源码打包交给研发。</video:description>
       <video:content_loc>https://zhangtuo723.github.io/huabudazi-site/media/huabudazi.mp4</video:content_loc>
       <video:duration>45</video:duration>
-      <video:publication_date>2026-12-20T16:34:00+08:00</video:publication_date>
+      <video:publication_date>2026-12-20T17:08:00+08:00</video:publication_date>
     </video:video>
   </url>
 </urlset>

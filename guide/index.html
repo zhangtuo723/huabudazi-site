@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿 | 画布搭子教程</title>
+    <title>用 AI 生成可交互的设计稿，打包静态页面和源码交给研发 | 画布搭子教程</title>
     <meta
       name="description"
       content="从空白画布做一款徒步 App。复制可用的 Agent 需求与 CLI 命令，创建 3 个 React 页面、绑定设计变量、预览跳转并导出可编辑的 TSX 源码。"
@@ -15,7 +15,7 @@
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content="画布搭子" />
     <meta property="og:url" content="https://zhangtuo723.github.io/huabudazi-site/guide/" />
-    <meta property="og:title" content="用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿" />
+    <meta property="og:title" content="用 AI 生成可交互的设计稿，打包静态页面和源码交给研发" />
     <meta
       property="og:description"
       content="从一句徒步 App 需求开始，跟着可复制的示例完成页面生成、手动改稿和源码交付。"
@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://zhangtuo723.github.io/huabudazi-site/docs/board.png" />
     <meta property="og:image:alt" content="山行示例的设计资料、徒步首页、路线详情与共享组件" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="用 Agent 在本地生成 React 设计稿 | 画布搭子" />
+    <meta name="twitter:title" content="从 AI 出稿到研发交付 | 画布搭子" />
     <meta
       name="twitter:description"
       content="从空白画布到可交付的 React 页面，附 CLI 命令和可复制的设计需求。"
@@ -35,7 +35,7 @@
         "@type": "TechArticle",
         "datePublished": "2026-12-20",
         "url": "https://zhangtuo723.github.io/huabudazi-site/guide/",
-        "headline": "用 Codex、Claude Code 或 WorkBuddy 在本地生成 React 设计稿",
+        "headline": "用 AI 生成可交互的设计稿，打包静态页面和源码交给研发",
         "description": "以周末徒步 App 为例，用画布搭子 CLI 生成多页 React 设计稿、应用主题、手动编辑并导出源码。",
         "inLanguage": "zh-CN",
         "mainEntityOfPage": "https://zhangtuo723.github.io/huabudazi-site/guide/",
@@ -72,10 +72,9 @@
               <svg aria-hidden="true"><use href="../icons.svg#PanelsTopLeft" /></svg> 画布搭子
               <span>/</span> 入门教程
             </div>
-            <h1><span>用 Codex、Claude Code 或 WorkBuddy</span> 在本地生成 <em>React 设计稿</em></h1>
+            <h1><span>从一句想法，到三页徒步 App</span> 设计师如何 <em>出稿和交付</em></h1>
             <p>
-              用一款周末徒步 App 练习。你来决定布局和风格，让 Agent
-              写出能点击的三个页面，最后亲手改一句标题，把源码交给开发同事。
+              让 AI 先做一版能点的原型。你来试交互、改标题、定配色，最后把静态页面、素材和源码一起交给研发。
             </p>
             <div class="actions">
               <a class="primary" href="#start"
@@ -249,7 +248,15 @@ npx huabudazi@latest template preview grove --project default --port 4781</code>
               </p>
             </section>
             <section id="deliver">
-              <h2><span>05</span>检查并导出项目</h2>
+              <h2><span>05</span>检查并交付给研发</h2>
+              <p>
+                先<a href="../sample/" target="_blank" rel="noopener">体验山行定稿</a>，或<a
+                  href="../media/shanxing.zip"
+                  download="shanxing.zip"
+                  >下载示例交付包</a
+                >。开发同事可以用静态页面核对效果，再从 <code>project/pages/</code> 和
+                <code>project/components/</code> 取用页面和共享组件。
+              </p>
               <p>
                 根据本机环境任选一条命令，检查编译结果、组件和画布素材。装有 Chrome、Chromium 或 Edge
                 时，建议用第一条，自动检查每页首屏。没有兼容浏览器时，执行第二条后手动查看各页。

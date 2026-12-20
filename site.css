@@ -305,6 +305,244 @@ h1 {
     transform: rotate(-7deg);
   }
 }
+
+.product-home .how-link {
+  font-size: 14px;
+  font-weight: 550;
+  color: #4c495e;
+}
+.product-home .how-link:hover,
+.product-home .agents a:hover {
+  color: var(--violet);
+}
+.product-home .heading {
+  padding-top: clamp(43px, 4.2vw, 68px);
+  padding-bottom: 40px;
+}
+.product-home .heading h1 {
+  letter-spacing: -0.055em;
+  margin-bottom: 28px;
+}
+.product-home .heading .command {
+  font-weight: 600;
+  font-size: 16px;
+  padding: 0 24px;
+}
+.product-home .heading .command svg {
+  margin: 0;
+  color: var(--violet);
+}
+.product-home .agents a {
+  color: #625a73;
+  font-weight: 500;
+}
+.product-home .agents b:last-of-type {
+  color: #444150;
+  font-weight: 650;
+}
+.product-home .hero-actions {
+  margin: 25px 0 21px;
+}
+.product-home .lead {
+  line-height: 1.72;
+}
+.handoff {
+  display: grid;
+  grid-template-columns: 1fr 0.98fr;
+  gap: 7%;
+  align-items: center;
+  padding-top: 88px;
+}
+.handoff h2 {
+  font-size: clamp(31px, 3.02vw, 45px);
+  text-wrap: balance;
+}
+.handoff p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 33em;
+}
+.deliver-list {
+  list-style: none;
+  padding: 0;
+  margin: 31px 0;
+  display: grid;
+  gap: 22px;
+}
+.deliver-list li {
+  display: flex;
+  gap: 17px;
+  align-items: flex-start;
+}
+.deliver-list .ic {
+  background: #f1edff;
+  color: var(--violet);
+  width: 41px;
+  height: 41px;
+  padding: 10px;
+  border-radius: 12px;
+}
+.deliver-list h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.deliver-list p {
+  font-size: 15px;
+  margin: 5px 0 0;
+  line-height: 1.7;
+}
+.deliver-list code {
+  font:
+    500 14px Consolas,
+    monospace;
+  color: #413a57;
+}
+.deliver-view {
+  background: #faf9ff;
+  overflow: hidden;
+  border: 1px solid #e5e1ef;
+  box-shadow:
+    0 18px 52px -18px #2d185321,
+    0 0 0 7px #7454df08;
+  border-radius: 19px;
+}
+.deliver-view iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: clamp(580px, 46vw, 676px);
+}
+.handoff-links {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  font-size: 14px;
+  font-weight: 550;
+  flex-wrap: wrap;
+}
+.handoff-links a {
+  display: inline-flex;
+  align-items: center;
+}
+.handoff-links a + a {
+  gap: 5px;
+  color: var(--violet);
+}
+.handoff-links .pill {
+  height: 47px;
+}
+.product-home #film h2 {
+  font-size: clamp(30px, 3.25vw, 47px);
+}
+.product-home .chapters strong {
+  font-size: clamp(14px, 1.18vw, 16px);
+}
+@media (max-width: 1050px) {
+  .product-home .how-link {
+    display: none;
+  }
+  .handoff {
+    gap: 5%;
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .handoff-links {
+    gap: 12px;
+  }
+}
+@media (max-width: 840px) {
+  .handoff {
+    padding-top: 66px;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .handoff p {
+    max-width: none;
+  }
+  .deliver-view iframe {
+    height: 625px;
+  }
+  .product-home .heading h1 {
+    margin-bottom: 43px;
+  }
+  .product-home #film .section-title {
+    display: grid;
+    gap: 14px;
+  }
+}
+@media (max-width: 660px) {
+  .product-home .heading h1 {
+    font-size: clamp(46px, 12vw, 60px);
+    margin: 21px 0 34px;
+  }
+  .product-home .hero-actions {
+    flex-direction: row;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .product-home .heading .command,
+  .product-home .hero-actions .pill {
+    padding: 0 13px;
+    font-size: 14px;
+    height: 46px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  .product-home .lead {
+    font-size: clamp(12px, 3.47vw, 15px);
+  }
+  .product-home .agents {
+    font-size: 12px;
+  }
+  .product-home .heading {
+    padding-block: 34px;
+  }
+  .product-home .agents div {
+    gap: clamp(5px, 2.35vw, 11px);
+  }
+  .product-home #film h2 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  .handoff h2 {
+    font-size: clamp(24px, 6.8vw, 32px);
+  }
+  .handoff p {
+    font-size: 14px;
+  }
+  .deliver-list {
+    gap: 19px;
+  }
+  .deliver-list li {
+    gap: 13px;
+  }
+  .deliver-list h3 {
+    font-size: 16px;
+  }
+  .deliver-view iframe {
+    height: 555px;
+  }
+  .handoff-links a {
+    font-size: 13px;
+  }
+  .handoff-links .pill {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .product-home .hero-actions .pill span {
+    display: none;
+  }
+  .product-home .heading h1 {
+    font-size: 42px;
+  }
+  .product-home .lead {
+    font-size: 11.8px;
+  }
+  .product-home .hero-actions {
+    gap: 6px;
+  }
+}
 .lead {
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: 1.8;
